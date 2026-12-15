@@ -178,14 +178,14 @@
       color: #ffffff;
       text-align: center;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-shadow: 0 2px 10px rgba(0, 212, 255, 0.32);
     }
 
     /* Features List */
     .feature-list {
       width: 100%;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: 13.5px;
       font-weight: 500;
       color: #e2e8f0;
@@ -196,7 +196,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 4px;
+      padding: 9px 4px;
       border-bottom: 1px solid rgba(30, 41, 59, 0.85);
       transition: color 0.2s ease;
     }
@@ -221,8 +221,120 @@
       color: #cbd5e1;
       text-align: center;
       line-height: 1.55;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding: 0 8px;
+    }
+
+    /* Human Verification Security Box */
+    .human-verify-box {
+      width: 100%;
+      background: rgba(11, 22, 40, 0.9);
+      border: 1.5px solid rgba(0, 212, 255, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.25s ease;
+    }
+
+    .human-verify-box:hover {
+      border-color: rgba(0, 212, 255, 0.75);
+      background: rgba(15, 30, 54, 0.95);
+    }
+
+    .human-verify-box.verified {
+      border-color: rgba(16, 185, 129, 0.75);
+      background: rgba(6, 40, 32, 0.45);
+      cursor: default;
+    }
+
+    .verify-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .verify-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #38bdf8;
+      background: rgba(3, 7, 13, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .human-verify-box.verifying .verify-checkbox {
+      border-color: transparent;
+    }
+
+    .human-verify-box.verified .verify-checkbox {
+      background: #10b981;
+      border-color: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+    }
+
+    .verify-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(56, 189, 248, 0.25);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .human-verify-box.verifying .verify-spinner {
+      display: block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .verify-check-icon {
+      display: none;
+      width: 15px;
+      height: 15px;
+      stroke: #ffffff;
+      stroke-width: 3;
+      fill: none;
+    }
+
+    .human-verify-box.verified .verify-check-icon {
+      display: block;
+    }
+
+    .verify-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .human-verify-box.verified .verify-label {
+      color: #34d399;
+    }
+
+    .verify-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 9px;
+      color: #64748b;
+      line-height: 1.2;
+    }
+
+    .verify-badge strong {
+      color: #94a3b8;
+      font-size: 10px;
+      letter-spacing: 0.03em;
     }
 
     /* Primary Glowing CTA Button */
@@ -245,15 +357,24 @@
       gap: 10px;
       cursor: pointer;
       box-shadow: 0 0 22px rgba(0, 184, 255, 0.6), 0 4px 15px rgba(155, 81, 224, 0.45);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.25s ease, filter 0.25s ease;
       animation: gradientShift 4s ease infinite;
     }
 
-    .btn-telegram:hover {
+    /* Locked State Before Human Verification */
+    .btn-telegram.locked {
+      opacity: 0.45;
+      filter: grayscale(0.6);
+      cursor: not-allowed;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .btn-telegram:not(.locked):hover {
       box-shadow: 0 0 30px rgba(0, 212, 255, 0.85), 0 6px 20px rgba(155, 81, 224, 0.6);
     }
 
-    .btn-telegram:active {
+    .btn-telegram:not(.locked):active {
       transform: scale(0.97);
     }
 
@@ -270,9 +391,18 @@
       flex-shrink: 0;
     }
 
+    .verify-hint {
+      font-size: 11px;
+      color: #fbbf24;
+      margin-top: 8px;
+      text-align: center;
+      min-height: 16px;
+      transition: opacity 0.2s ease;
+    }
+
     /* Hindi Quote */
     .quote-box {
-      margin: 16px 0;
+      margin: 12px 0 14px;
       text-align: center;
       padding: 0 4px;
     }
@@ -517,13 +647,32 @@
     <!-- Invisible Honeypot Link for Scraper Bots -->
     <a href="/bot-trap" rel="nofollow" class="hp-trap" tabindex="-1" aria-hidden="true" onclick="triggerBotTrap(event)">Join Telegram</a>
 
-    <!-- Main Protected CTA Button (Single-Tap Instant Redirect) -->
-    <button type="button" onclick="handleVerifiedJoin(event)" class="btn-telegram">
+    <!-- Human Verification Widget -->
+    <div id="human-verify-box" class="human-verify-box" role="checkbox" aria-checked="false" tabindex="0" onclick="verifyHumanStep(event)">
+      <div class="verify-left">
+        <div class="verify-checkbox">
+          <span class="verify-spinner"></span>
+          <svg class="verify-check-icon" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <span id="verify-text" class="verify-label">Verify you are human</span>
+      </div>
+      <div class="verify-badge">
+        <strong>SHIELD</strong>
+        <span>Anti-Bot</span>
+      </div>
+    </div>
+
+    <!-- Main Protected CTA Button (Unlocks After Human Check) -->
+    <button type="button" id="join-btn" onclick="handleVerifiedJoin(event)" class="btn-telegram locked" aria-disabled="true">
       <svg class="tg-svg" viewBox="0 0 24 24">
         <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.97 9.28c-.15.65-.53.81-1.08.5l-3.03-2.24-1.46 1.41c-.16.16-.3.3-.61.3l.22-3.08 5.61-5.07c.24-.22-.05-.34-.38-.13l-6.93 4.36-2.99-.93c-.65-.2-.66-.65.14-.96l11.7-4.51c.54-.2 1.01.13.8 1.06z"/>
       </svg>
       <span>JOIN TELEGRAM</span>
     </button>
+
+    <div id="verify-hint" class="verify-hint"></div>
 
     <!-- Hindi Motivational Quote -->
     <div class="quote-box">
@@ -610,12 +759,15 @@
     </div>
   </div>
 
-  <!-- Anti-Fake-Click & Modal Controller -->
+  <!-- Human Verification, Anti-Fake-Click & Modal Controller -->
   <script>
     (function() {
       var pageOpenedTs = Date.now();
       var humanGesture = false;
       var botFlagged = false;
+      var humanVerified = false;
+      var verifyingInProgress = false;
+      var verifyToken = "";
 
       // Base64 Encoded Invite Code: SM6EsklgOoc4ZmM1 (https://t.me/+SM6EsklgOoc4ZmM1)
       var TG_CODE_B64 = "U002RXNrbGdPb2M0Wm1NMQ==";
@@ -634,27 +786,79 @@
         botFlagged = true;
       };
 
+      function isAutomatedBrowser() {
+        return (
+          botFlagged ||
+          navigator.webdriver === true ||
+          /bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer/i.test(navigator.userAgent) ||
+          window.outerWidth === 0 ||
+          window.outerHeight === 0
+        );
+      }
+
+      // Step 1: Human Verification Check
+      window.verifyHumanStep = function(e) {
+        if (humanVerified || verifyingInProgress) return;
+        if (isAutomatedBrowser()) return;
+
+        // Ensure real pointer/touch coordinates (headless bots often send 0,0)
+        var isTrusted = e ? e.isTrusted !== false : false;
+        var hasValidCoords = e && (typeof e.clientX === "number" && (e.clientX > 0 || e.clientY > 0));
+        if (!isTrusted || !hasValidCoords) {
+          return;
+        }
+
+        verifyingInProgress = true;
+        var box = document.getElementById("human-verify-box");
+        var label = document.getElementById("verify-text");
+        var hint = document.getElementById("verify-hint");
+        var btn = document.getElementById("join-btn");
+
+        box.classList.add("verifying");
+        label.textContent = "Verifying human...";
+        hint.textContent = "";
+
+        setTimeout(function() {
+          verifyingInProgress = false;
+          humanVerified = true;
+          verifyToken = "hv_" + Math.random().toString(36).substring(2, 10);
+
+          box.classList.remove("verifying");
+          box.classList.add("verified");
+          box.setAttribute("aria-checked", "true");
+          label.textContent = "Verified Human";
+
+          btn.classList.remove("locked");
+          btn.removeAttribute("aria-disabled");
+        }, 450);
+      };
+
+      // Step 2: Verified Telegram Redirect & Pixel Tracking
       window.handleVerifiedJoin = function(e) {
         if (e) e.preventDefault();
 
+        var hint = document.getElementById("verify-hint");
+
+        // Block if user hasn't ticked "Verify you are human" yet
+        if (!humanVerified || !verifyToken) {
+          hint.textContent = "☝️ Please tick 'Verify you are human' first";
+          return false;
+        }
+
         var dwellMs = Date.now() - pageOpenedTs;
 
-        // 1. Block automated browsers, headless scripts & honeypot-flagged bots
-        if (
-          botFlagged ||
-          navigator.webdriver === true ||
-          /bot|crawl|spider|slurp|facebookexternalhit|headless|phantom|selenium|puppeteer/i.test(navigator.userAgent)
-        ) {
+        // Block automated browsers & fake scripts
+        if (isAutomatedBrowser()) {
           return false;
         }
 
-        // 2. Verify genuine user tap & minimum dwell time (900ms)
+        // Verify genuine user tap & minimum dwell time
         var isTrustedTap = e ? e.isTrusted !== false : false;
-        if (!isTrustedTap || (dwellMs < 900 && !humanGesture)) {
+        if (!isTrustedTap || (dwellMs < 800 && !humanGesture)) {
           return false;
         }
 
-        // 3. Fire Meta Pixel Subscribe event ONCE per verified user session
+        // Fire Meta Pixel Subscribe event ONCE per verified human session
         if (!sessionStorage.getItem("gj_sm6_verified")) {
           sessionStorage.setItem("gj_sm6_verified", "1");
           if (typeof fbq === "function") {
@@ -665,7 +869,7 @@
           }
         }
 
-        // 4. Decode link & open in single tap (works reliably inside IG/FB in-app browsers)
+        // Decode link & open in single tap
         var inviteCode = atob(TG_CODE_B64);
         window.location.assign("https://t.me/+" + inviteCode);
       };
